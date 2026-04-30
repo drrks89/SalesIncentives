@@ -1,0 +1,165 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.salesinc.salesincentives",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "9296badc-96f0-45d4-a616-d4175a6f5cd8"
+    },
+    "dataSources": {
+      "ZC_PRODUCTDETAILS_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZC_PRODUCTDETAILS_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZC_PRODUCTDETAILS_CDS_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZC_PRODUCTDETAILS_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZC_PRODUCTDETAILS_CDS_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "invoiceService": {
+        "uri": "/sap/opu/odata/sap/ZC_INVOICE_SALES_CDS/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZSalesInc-display": {
+          "semanticObject": "ZSalesInc",
+          "action": "display",
+          "title": "{{ZSalesInc-display.flpTitle}}",
+          "subTitle": "{{ZSalesInc-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.39",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.viz": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.salesinc.salesincentives.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": true
+        }
+      },
+      "invoiceModel": {
+        "dataSource": "invoiceService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": false
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.salesinc.salesincentives.view",
+        "async": true,
+        "viewPath": "com.salesinc.salesincentives.view"
+      },
+      "routes": [
+        {
+          "name": "RouteProductDetails",
+          "pattern": ":?query:",
+          "target": [
+            "TargetProductDetails"
+          ]
+        },
+        {
+          "name": "RouteSalesInvoice",
+          "pattern": "SalesInvoice/{product}/{year}/{month}",
+          "target": "TargetSalesInvoice"
+        }
+      ],
+      "targets": {
+        "TargetProductDetails": {
+          "id": "ProductDetails",
+          "name": "ProductDetails"
+        },
+        "TargetSalesInvoice": {
+          "id": "SalesInvoice",
+          "name": "SalesInvoice"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.salesinc.salesincentives.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
